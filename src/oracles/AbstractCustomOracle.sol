@@ -55,21 +55,30 @@ abstract contract AbstractCustomOracle is AggregatorV2V3Interface {
     }
 
     function latestAnswer() external view override returns (int256 answer) {
-        (/* */,
-            answer,/* */,/* */, /* */
+        (
+            /* */,
+            answer,
+            /* */,
+            /* */, /* */
         ) = _calculateBaseToQuote();
     }
 
     function latestTimestamp() external view override returns (uint256 updatedAt) {
         (
-            /* */,/* */,/* */,
+
+            /* */,
+            /* */,
+            /* */,
             updatedAt, /* */
         ) = _calculateBaseToQuote();
     }
 
     function latestRound() external view override returns (uint256 roundId) {
         (
-            roundId,/* */,/* */,/* */, /* */
+            roundId,
+            /* */,
+            /* */,
+            /* */, /* */
         ) = _calculateBaseToQuote();
     }
 
