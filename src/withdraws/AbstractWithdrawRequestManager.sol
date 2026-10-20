@@ -398,7 +398,8 @@ abstract contract AbstractWithdrawRequestManager is IWithdrawRequestManager, Ini
         internal
         returns (uint256 amountSold, uint256 amountBought)
     {
-        (bool success, bytes memory result) = nProxy(payable(address(TRADING_MODULE))).getImplementation()
+        (bool success, bytes memory result) = nProxy(payable(address(TRADING_MODULE)))
+            .getImplementation()
             .delegatecall(abi.encodeWithSelector(TRADING_MODULE.executeTrade.selector, dexId, trade));
         if (!success) {
             assembly {

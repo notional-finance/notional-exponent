@@ -3,8 +3,7 @@ pragma solidity >=0.8.28;
 
 interface IAsset {
     // solhint-disable-previous-line no-empty-blocks
-
-    }
+}
 
 interface IBalancerVault {
     enum PoolSpecialization {
